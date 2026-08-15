@@ -14,7 +14,7 @@ spring:
 smart:
   sso:
     #服务端地址
-    server-url: http://server.smart-sso.com:8080
+    server-url: http://127.0.0.1:7070:8080
     #客户端密钥信息
     client-id: 1001
     client-secret: kpA1y7k1uyrcoGhrKvA1Ag==

@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: 7070
 
 logging:
   level:
@@ -18,16 +18,16 @@ spring:
     username: root
     password: 123456
 
-#  data:
-#    redis:
-#      host: 127.0.0.1
-#      port: 6379
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
 #      password: 123456
 
 smart:
   sso:
     #服务端地址
-    server-url: http://server.smart-sso.com:8080
+    server-url: http://127.0.0.1:7070
     #客户端密钥信息
     client-id: 1000
     client-secret: rokY9BdKh5bHiX/zL26qOg==
@@ -36,3 +36,8 @@ smart:
     #单点登录超时时间，默认2小时，单位秒（服务端独有配置）
     server:
       timeout: 7200
+
+#  127.0.0.1       server.smart-sso.com
+#  127.0.0.1       demo.smart-sso.com
+#  127.0.0.1       demo1.smart-sso.com
+#  127.0.0.1       demo2.smart-sso.com

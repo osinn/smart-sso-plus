@@ -1,17 +1,9 @@
-# Smart-SSO
+# smart-sso-plus
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](http://opensource.org/licenses/MIT)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/a466350665/smart-sso/pulls)
-[![GitHub stars](https://img.shields.io/github/stars/a466350665/smart-sso.svg?style=social&label=Stars)](https://github.com/a466350665/smart-sso)
-[![GitHub forks](https://img.shields.io/github/forks/a466350665/smart-sso.svg?style=social&label=Fork)](https://github.com/a466350665/smart-sso)
-[![Gitee stars](https://gitee.com/a466350665/smart-sso/badge/star.svg)](https://gitee.com/a466350665/smart-sso)
-[![Gitee forks](https://gitee.com/a466350665/smart-sso/badge/fork.svg)](https://gitee.com/a466350665/smart-sso)
-[![Gitcode stars](https://gitcode.com/openjoe/smart-sso/star/badge.svg)](https://gitcode.com/openjoe/smart-sso/overview)
 
-
-QQ交流群：454343484、769134727
 
 ## 简述
-Smart-SSO 依托当下备受青睐的 SpringBoot 技术，以 OAuth2 认证结合 RBAC 权限设计为基础，为您塑造一个轻量级、高可用的单点认证授权中心。
+Smart-SSO-Plus 基于 Smart-SSO 二次开发。 Smart-SSO 依托当下备受青睐的 SpringBoot 技术，以 OAuth2 认证结合 RBAC 权限设计为基础，为您塑造一个轻量级、高可用的单点认证授权中心。
 
 ## 功能说明
 
@@ -39,9 +31,7 @@ Smart-SSO 依托当下备受青睐的 SpringBoot 技术，以 OAuth2 认证结�
 - [Smart-SSO单点登录（五）：分布式部署](https://blog.csdn.net/a466350665/article/details/109388429)
 
 ## 代码托管
-**Github：** https://github.com/a466350665/smart-sso    
-**Gitee：** https://gitee.com/a466350665/smart-sso    
-**Gitcode：** https://gitcode.com/openjoe/smart-sso
+**Github：** https://github.com/osinn/smart-sso-plus    
 
 ## 分支说明
 - master分支基于SpringBoot 3.x + JDK 17

@@ -57,6 +57,16 @@ public class ClientProperties {
      */
     private Boolean h5Enabled = false;
 
+    /**
+     * 是否启用默认登录过滤器，默认 true
+     */
+    private boolean enabledDefaultLoginFilter = true;
+
+    /**
+     * 是否启用默认权限过滤器，默认 true
+     */
+    private boolean enabledDefaultPermissionFilter = true;
+
     public String getServerUrl() {
         return serverUrl;
     }
@@ -135,5 +145,21 @@ public class ClientProperties {
 
     public void setH5Enabled(Boolean h5Enabled) {
         this.h5Enabled = h5Enabled;
+    }
+
+    public boolean isEnabledDefaultLoginFilter() {
+        return enabledDefaultLoginFilter;
+    }
+
+    public void setEnabledDefaultLoginFilter(boolean enabledDefaultLoginFilter) {
+        this.enabledDefaultLoginFilter = enabledDefaultLoginFilter;
+    }
+
+    public boolean isEnabledDefaultPermissionFilter() {
+        return enabledDefaultPermissionFilter;
+    }
+
+    public void setEnabledDefaultPermissionFilter(boolean enabledDefaultPermissionFilter) {
+        this.enabledDefaultPermissionFilter = enabledDefaultPermissionFilter;
     }
 }

@@ -1,5 +1,6 @@
 package openjoe.smart.sso.client.util;
 
+import com.alibaba.ttl.TransmittableThreadLocal;
 import openjoe.smart.sso.base.entity.TokenPermission;
 import openjoe.smart.sso.base.entity.TokenUser;
 
@@ -14,7 +15,7 @@ import java.util.Optional;
  */
 public class ClientContextHolder {
 
-    private static final ThreadLocal<ClientContext> CLIENT_CONTEXT = new ThreadLocal<>();
+    private static final ThreadLocal<ClientContext> CLIENT_CONTEXT = new TransmittableThreadLocal<>();
 
     public static void reset() {
         CLIENT_CONTEXT.remove();

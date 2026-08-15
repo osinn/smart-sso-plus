@@ -20,7 +20,7 @@
 		<!-- 客户端装配 -->
 		<dependency>
 			<groupId>io.github.openjoe</groupId>
-			<artifactId>smart-sso-starter-client</artifactId>
+			<artifactId>smart-sso-starter-client-redis</artifactId>
 		</dependency>
 	</dependencies>
 

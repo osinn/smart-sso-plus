@@ -25,6 +25,11 @@ public class TokenPermission {
 	 */
 	private List<TokenMenu> menuList;
 
+	/**
+	 * 用户已分配的角色
+	 */
+	private Set<String> roles;
+
 	public TokenPermission() {
 	}
 
@@ -61,5 +66,13 @@ public class TokenPermission {
 
 	public void setMenuList(List<TokenMenu> menuList) {
 		this.menuList = menuList;
+	}
+
+	public Set<String> getRoles() {
+		return roles;
+	}
+
+	public void setRoles(Set<String> roles) {
+		this.roles = roles;
 	}
 }

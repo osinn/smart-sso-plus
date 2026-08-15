@@ -9,11 +9,16 @@ import openjoe.smart.sso.client.token.TokenStorage;
 import openjoe.smart.sso.client.token.local.LocalTokenPermissionStorage;
 import openjoe.smart.sso.client.token.local.LocalTokenStorage;
 import openjoe.smart.sso.client.util.SSOUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 客户端装配
@@ -23,6 +28,12 @@ import org.springframework.context.annotation.Configuration;
 @Configuration(proxyBeanMethods = false)
 @EnableConfigurationProperties({ClientProperties.class})
 public class ClientAutoConfiguration {
+
+    @Autowired(required = false)
+    private LoginFilter loginFilter;
+
+    @Autowired(required = false)
+    private PermissionFilter permissionFilter;
 
     @Bean
     @ConditionalOnMissingBean(TokenStorage.class)
@@ -40,20 +51,21 @@ public class ClientAutoConfiguration {
     }
 
     @Bean
-    @ConditionalOnMissingBean(name = "loginFilter")
-    public AbstractClientFilter loginFilter(ClientProperties properties) {
-        return new LoginFilter(properties);
-    }
+    public FilterRegistrationBean<ClientContainer> clientContainer(
+            ClientProperties properties,
+            AbstractClientFilter logoutFilter) {
 
-    @Bean
-    @ConditionalOnMissingBean(name = "permissionFilter")
-    public AbstractClientFilter permissionFilter(ClientProperties properties) {
-        return new PermissionFilter(properties);
-    }
+        // 只收集非空的过滤器
+        List<AbstractClientFilter> clientFilters = new ArrayList<>();
+        clientFilters.add(logoutFilter);  // logoutFilter 始终存在
+        if (loginFilter != null) {
+            clientFilters.add(loginFilter);
+        }
+        if (permissionFilter != null) {
+            clientFilters.add(permissionFilter);
+        }
 
-    @Bean
-    public FilterRegistrationBean<ClientContainer> clientContainer(ClientProperties properties, AbstractClientFilter[] clientFilters) {
-        ClientContainer clientContainer = new ClientContainer(properties.getExcludeUrls(), clientFilters);
+        ClientContainer clientContainer = new ClientContainer(properties.getExcludeUrls(), clientFilters.toArray(new AbstractClientFilter[0]));
 
         FilterRegistrationBean<ClientContainer> registration = new FilterRegistrationBean<>();
         registration.setFilter(clientContainer);
