@@ -161,6 +161,7 @@
 		<script type="text/javascript" src="${request.contextPath}/static/custom/jquery.form.min.js"></script>
 		<script type="text/javascript" src="${request.contextPath}/static/custom/jquery.validate-2.0.min.js"></script>
 		<script type="text/javascript" src="${request.contextPath}/static/custom/jquery.validate-2.0.custom.min.js"></script>
+		<script type="text/javascript" src="${request.contextPath}/static/custom/jsencrypt.min.js"></script>
 
 		<!-- inline scripts related to this page -->
 		<script type="text/javascript">
@@ -219,8 +220,30 @@
 						else{
 							$.removeCookie('_username');
 						}
+						$.get("${request.contextPath}/sso/login/getPublicKey", function(data) {
+							// 移除可能存在的空格和换行
+							data = data.replace(/\s/g, '');
 
-						$('#_loginForm').submit();
+							// 每 64 个字符换行
+							var formatted = data.match(/.{1,64}/g).join('\n');
+
+							// 补全头尾
+							var formattedKey =  "-----BEGIN PUBLIC KEY-----\n"+formatted+"\n-----END PUBLIC KEY-----";
+							// 3. 用公钥加密敏感数据
+							var encrypt = new JSEncrypt();
+							encrypt.setPublicKey(formattedKey);
+
+							var password = $('#_password').val();
+							var encryptedPassword = encrypt.encrypt(password);
+
+							if (!encryptedPassword) {
+								alert('处理提交失败');
+								return;
+							}
+							$('#_password').val(encryptedPassword);
+							$('#_loginForm').submit();
+						})
+						// $('#_loginForm').submit();
 					}
 				});
 

@@ -8,12 +8,15 @@ import openjoe.smart.sso.server.manager.AbstractCodeManager;
 import openjoe.smart.sso.server.manager.AbstractTicketGrantingTicketManager;
 import openjoe.smart.sso.server.manager.AppManager;
 import openjoe.smart.sso.server.manager.UserManager;
+import openjoe.smart.sso.server.util.RSAUtil;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
@@ -35,6 +38,23 @@ public class SSOLoginController {
     private UserManager userManager;
     @Autowired
     private AppManager appManager;
+
+    @Value("${rsa-public-key}")
+    private String rsaPublicKey;
+
+    @Value("${rsa-private-key}")
+    private String rsaPrivateKey;
+
+    /**
+     * 获取登录时密码加密所需要的公钥
+     *
+     * @return
+     */
+    @ResponseBody
+    @RequestMapping(method = RequestMethod.GET, value = "/getPublicKey")
+    public String getPublicKey() {
+        return rsaPublicKey;
+    }
 
     /**
      * 登录页
@@ -75,7 +95,13 @@ public class SSOLoginController {
             @RequestParam String username,
             @RequestParam String password,
             HttpServletRequest request, HttpServletResponse response) throws UnsupportedEncodingException {
-
+        try {
+            password = RSAUtil.decrypt(password, rsaPrivateKey);
+        } catch (Exception e) {
+            e.printStackTrace();
+            request.setAttribute("errorMessage", "登录异常");
+            return goLoginPage(redirectUri, clientId, request);
+        }
         Result<Long> appResult = appManager.validate(clientId);
         if (!appResult.isSuccess()) {
             request.setAttribute("errorMessage", appResult.getMessage());
