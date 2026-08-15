@@ -37,8 +37,14 @@ public class SSOPermissionController {
         }
         Result<Long> appResult = appManager.validate(tokenContent.getClientId());
         if (!appResult.isSuccess()) {
-            return Result.success(new TokenPermission(Collections.emptySet(), Collections.emptySet(), Collections.emptyList()));
+            TokenPermission tokenPermission = new TokenPermission(Collections.emptySet(), Collections.emptySet(), Collections.emptyList());
+            tokenPermission.setClientId(tokenContent.getClientId());
+            tokenPermission.setUserId(tokenContent.getUserId());
+            return Result.success(tokenPermission);
         }
-        return Result.success(permissionManager.getUserPermission(tokenContent.getUserId(), appResult.getData()));
+        TokenPermission tokenPermission = permissionManager.getUserPermission(tokenContent.getUserId(), appResult.getData());
+        tokenPermission.setClientId(tokenContent.getClientId());
+        tokenPermission.setUserId(tokenContent.getUserId());
+        return Result.success(tokenPermission);
     }
 }

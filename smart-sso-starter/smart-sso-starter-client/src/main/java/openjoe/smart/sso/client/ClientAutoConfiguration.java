@@ -4,13 +4,13 @@ import openjoe.smart.sso.client.filter.AbstractClientFilter;
 import openjoe.smart.sso.client.filter.LoginFilter;
 import openjoe.smart.sso.client.filter.LogoutFilter;
 import openjoe.smart.sso.client.filter.PermissionFilter;
+import openjoe.smart.sso.client.service.ISsoSecurityService;
 import openjoe.smart.sso.client.token.TokenPermissionStorage;
 import openjoe.smart.sso.client.token.TokenStorage;
 import openjoe.smart.sso.client.token.local.LocalTokenPermissionStorage;
 import openjoe.smart.sso.client.token.local.LocalTokenStorage;
 import openjoe.smart.sso.client.util.SSOUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
@@ -35,12 +35,15 @@ public class ClientAutoConfiguration {
     @Autowired(required = false)
     private PermissionFilter permissionFilter;
 
+    @Autowired(required = false)
+    private ISsoSecurityService ssoSecurityService;
+
     @Bean
     @ConditionalOnMissingBean(TokenStorage.class)
     public TokenStorage tokenStorage(ClientProperties properties) {
         TokenStorage tokenStorage = new LocalTokenStorage();
         TokenPermissionStorage tokenPermissionStorage = new LocalTokenPermissionStorage();
-        SSOUtils.setTokenStorage(properties, tokenStorage, tokenPermissionStorage);
+        SSOUtils.setTokenStorage(properties, tokenStorage, tokenPermissionStorage, ssoSecurityService);
         return tokenStorage;
     }
 

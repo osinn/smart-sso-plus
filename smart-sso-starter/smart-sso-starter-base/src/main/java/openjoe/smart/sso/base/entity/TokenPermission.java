@@ -8,7 +8,7 @@ import java.util.Set;
  * 
  * @author Joe
  */
-public class TokenPermission {
+public class TokenPermission extends BasePermission {
 
 	/**
 	 * 用户已分配的权限

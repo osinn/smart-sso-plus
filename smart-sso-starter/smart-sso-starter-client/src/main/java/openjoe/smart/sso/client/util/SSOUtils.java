@@ -7,6 +7,7 @@ import openjoe.smart.sso.base.entity.Token;
 import openjoe.smart.sso.base.entity.TokenPermission;
 import openjoe.smart.sso.base.util.CookieUtils;
 import openjoe.smart.sso.client.ClientProperties;
+import openjoe.smart.sso.client.service.ISsoSecurityService;
 import openjoe.smart.sso.client.token.TokenPermissionStorage;
 import openjoe.smart.sso.client.token.TokenStorage;
 import openjoe.smart.sso.client.token.TokenWrapper;
@@ -31,11 +32,13 @@ public class SSOUtils {
     private static ClientProperties properties;
     private static TokenStorage tokenStorage;
     private static TokenPermissionStorage tokenPermissionStorage;
+    private static ISsoSecurityService ssoSecurityService;
 
-    public static void setTokenStorage(ClientProperties cp, TokenStorage ts, TokenPermissionStorage tps) {
+    public static void setTokenStorage(ClientProperties cp, TokenStorage ts, TokenPermissionStorage tps, ISsoSecurityService securityService) {
         properties = cp;
         tokenStorage = ts;
         tokenPermissionStorage = tps;
+        ssoSecurityService = securityService;
     }
 
     /**
@@ -186,11 +189,17 @@ public class SSOUtils {
      */
     private static TokenPermission getHttpTokenPermission(String accessToken) {
         Result<TokenPermission> result = PermissionUtils.getUserPermission(properties.getServerUrl(), accessToken);
+        TokenPermission tokenPermission = null;
         if (!result.isSuccess()) {
             logger.error("getHttpTokenPermission has error, message:{}", result.getMessage());
-            return new TokenPermission(Collections.emptySet(), Collections.emptySet(), Collections.emptyList());
+            tokenPermission =  new TokenPermission(Collections.emptySet(), Collections.emptySet(), Collections.emptyList());
+        } else {
+            tokenPermission = result.getData();
         }
-        return result.getData();
+        if (ssoSecurityService != null) {
+            ssoSecurityService.setClientSysPermission(tokenPermission);
+        }
+        return tokenPermission;
     }
 
     /**
