@@ -25,11 +25,6 @@ public class TokenPermission extends BasePermission {
 	 */
 	private List<TokenMenu> menuList;
 
-	/**
-	 * 用户已分配的角色
-	 */
-	private Set<String> roles;
-
 	public TokenPermission() {
 	}
 
@@ -68,11 +63,4 @@ public class TokenPermission extends BasePermission {
 		this.menuList = menuList;
 	}
 
-	public Set<String> getRoles() {
-		return roles;
-	}
-
-	public void setRoles(Set<String> roles) {
-		this.roles = roles;
-	}
 }
