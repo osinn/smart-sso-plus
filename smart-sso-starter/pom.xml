@@ -3,19 +3,19 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
-        <artifactId>smart-sso</artifactId>
-        <groupId>io.github.openjoe</groupId>
+        <groupId>io.github.osinn</groupId>
+        <artifactId>smart-sso-plus</artifactId>
         <version>2.0.0</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
-    <artifactId>smart-sso-starter</artifactId>
+    <artifactId>smart-sso-plus-starter</artifactId>
     <packaging>pom</packaging>
 
     <modules>
-        <module>smart-sso-starter-base</module>
-        <module>smart-sso-starter-client</module>
-        <module>smart-sso-starter-client-redis</module>
-        <module>smart-sso-starter-server</module>
-        <module>smart-sso-starter-server-redis</module>
+        <module>smart-sso-plus-starter-base</module>
+        <module>smart-sso-plus-starter-client</module>
+        <module>smart-sso-plus-starter-client-redis</module>
+        <module>smart-sso-plus-starter-server</module>
+        <module>smart-sso-plus-starter-server-redis</module>
     </modules>
 </project>

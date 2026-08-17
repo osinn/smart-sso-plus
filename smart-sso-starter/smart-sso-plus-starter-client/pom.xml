@@ -3,24 +3,27 @@
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	<parent>
-		<groupId>io.github.openjoe</groupId>
-		<artifactId>smart-sso-starter</artifactId>
+		<groupId>io.github.osinn</groupId>
+		<artifactId>smart-sso-plus-starter</artifactId>
 		<version>2.0.0</version>
 	</parent>
-	<artifactId>smart-sso-starter-base</artifactId>
+	<artifactId>smart-sso-plus-starter-client</artifactId>
 	<packaging>jar</packaging>
 	<name>${project.artifactId}</name>
 	
 	<dependencies>
 		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-web</artifactId>
+			<groupId>io.github.osinn</groupId>
+			<artifactId>smart-sso-plus-starter-base</artifactId>
 		</dependency>
-
-		<!-- httpclient -->
 		<dependency>
-			<groupId>org.apache.httpcomponents</groupId>
-			<artifactId>httpclient</artifactId>
+			<groupId>com.alibaba</groupId>
+			<artifactId>transmittable-thread-local</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-aop</artifactId>
+			<scope>provided</scope>
 		</dependency>
     </dependencies>
 </project>

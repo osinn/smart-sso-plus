@@ -7,8 +7,8 @@
 		<version>3.5.9</version>
 		<relativePath/>
 	</parent>
-	<groupId>io.github.openjoe</groupId>
-	<artifactId>smart-sso</artifactId>
+	<groupId>io.github.osinn</groupId>
+	<artifactId>smart-sso-plus</artifactId>
 	<version>2.0.0</version>
 	<packaging>pom</packaging>
 	<name>${project.artifactId}</name>
@@ -38,32 +38,32 @@
             </dependency>
 
 			<dependency>
-				<groupId>io.github.openjoe</groupId>
-				<artifactId>smart-sso-starter-base</artifactId>
+				<groupId>io.github.osinn</groupId>
+				<artifactId>smart-sso-plus-starter-base</artifactId>
 				<version>${project.version}</version>
 			</dependency>
 
 			<dependency>
-				<groupId>io.github.openjoe</groupId>
-				<artifactId>smart-sso-starter-client</artifactId>
+				<groupId>io.github.osinn</groupId>
+				<artifactId>smart-sso-plus-starter-client</artifactId>
 				<version>${project.version}</version>
 			</dependency>
 
 			<dependency>
-				<groupId>io.github.openjoe</groupId>
-				<artifactId>smart-sso-starter-client-redis</artifactId>
+				<groupId>io.github.osinn</groupId>
+				<artifactId>smart-sso-plus-starter-client-redis</artifactId>
 				<version>${project.version}</version>
 			</dependency>
 
 			<dependency>
-				<groupId>io.github.openjoe</groupId>
-				<artifactId>smart-sso-starter-server</artifactId>
+				<groupId>io.github.osinn</groupId>
+				<artifactId>smart-sso-plus-starter-server</artifactId>
 				<version>${project.version}</version>
 			</dependency>
 
 			<dependency>
-				<groupId>io.github.openjoe</groupId>
-				<artifactId>smart-sso-starter-server-redis</artifactId>
+				<groupId>io.github.osinn</groupId>
+				<artifactId>smart-sso-plus-starter-server-redis</artifactId>
 				<version>${project.version}</version>
 			</dependency>
 
