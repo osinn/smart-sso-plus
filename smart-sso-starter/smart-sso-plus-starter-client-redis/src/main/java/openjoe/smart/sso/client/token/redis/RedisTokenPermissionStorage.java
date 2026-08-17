@@ -1,6 +1,5 @@
 package openjoe.smart.sso.client.token.redis;
 
-import com.fasterxml.jackson.core.type.TypeReference;
 import openjoe.smart.sso.base.entity.ExpirationWrapper;
 import openjoe.smart.sso.base.entity.TokenPermission;
 import openjoe.smart.sso.base.util.JsonUtils;
@@ -9,6 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.util.StringUtils;
+import tools.jackson.core.type.TypeReference;
 
 import java.util.concurrent.TimeUnit;
 

@@ -1,6 +1,5 @@
 package openjoe.smart.sso.client.util;
 
-import com.fasterxml.jackson.core.type.TypeReference;
 import openjoe.smart.sso.base.constant.BaseConstant;
 import openjoe.smart.sso.base.entity.Result;
 import openjoe.smart.sso.base.entity.TokenPermission;
@@ -8,6 +7,7 @@ import openjoe.smart.sso.base.util.HttpUtils;
 import openjoe.smart.sso.base.util.JsonUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import tools.jackson.core.type.TypeReference;
 
 import java.util.HashMap;
 import java.util.Map;
