@@ -58,6 +58,11 @@ public class ClientProperties {
     private Boolean h5Enabled = false;
 
     /**
+     * 没token时http响应的状态码
+     */
+    private int noTokenResponseStatusCode = 200;
+
+    /**
      * 是否启用默认登录过滤器，默认 true
      */
     private boolean enabledDefaultLoginFilter = true;
@@ -101,6 +106,14 @@ public class ClientProperties {
 
     public String[] getExcludeUrls() {
         return excludeUrls;
+    }
+
+    public int getNoTokenResponseStatusCode() {
+        return noTokenResponseStatusCode;
+    }
+
+    public void setNoTokenResponseStatusCode(int noTokenResponseStatusCode) {
+        this.noTokenResponseStatusCode = noTokenResponseStatusCode;
     }
 
     public void setExcludeUrls(String[] excludeUrls) {
