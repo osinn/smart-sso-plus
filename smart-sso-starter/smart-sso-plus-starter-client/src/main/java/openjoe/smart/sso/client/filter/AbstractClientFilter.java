@@ -30,4 +30,12 @@ public abstract class AbstractClientFilter {
             writer.write(JsonUtils.toString(new Result<>(code, message)));
         }
     }
+    protected void responseJson(int noTokenResponseStatusCode, String code, String message) throws IOException {
+        HttpServletResponse response = ClientContextHolder.getResponse();
+        response.setContentType("application/json;charset=UTF-8");
+        response.setStatus(noTokenResponseStatusCode);
+        try (PrintWriter writer = response.getWriter()) {
+            writer.write(JsonUtils.toString(new Result<>(code, message)));
+        }
+    }
 }

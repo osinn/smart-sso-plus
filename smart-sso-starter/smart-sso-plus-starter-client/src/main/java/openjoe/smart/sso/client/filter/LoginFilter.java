@@ -41,7 +41,7 @@ public class LoginFilter extends AbstractClientFilter {
             if (!tokenWrapper.checkRefreshExpired()) {
                 // 前后端分离场景，通知客户端使用refresh接口刷新token
                 if (properties.getH5Enabled()) {
-                    responseJson(ClientConstant.NO_TOKEN, "token已失效");
+                    responseJson(properties.getNoTokenResponseStatusCode(), ClientConstant.NO_TOKEN, "token已失效");
                     return false;
                 }
                 // 前后端一体化场景，自动刷新token
