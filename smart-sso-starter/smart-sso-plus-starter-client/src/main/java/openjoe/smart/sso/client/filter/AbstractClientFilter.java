@@ -22,7 +22,7 @@ public abstract class AbstractClientFilter {
      */
     public abstract boolean isAccessAllowed() throws IOException;
 
-    protected void responseJson(String code, String message) throws IOException {
+    protected void responseJson(int code, String message) throws IOException {
         HttpServletResponse response = ClientContextHolder.getResponse();
         response.setContentType("application/json;charset=UTF-8");
         response.setStatus(HttpServletResponse.SC_OK);
@@ -30,7 +30,7 @@ public abstract class AbstractClientFilter {
             writer.write(JsonUtils.toString(new Result<>(code, message)));
         }
     }
-    protected void responseJson(int noTokenResponseStatusCode, String code, String message) throws IOException {
+    protected void responseJson(int noTokenResponseStatusCode, int code, String message) throws IOException {
         HttpServletResponse response = ClientContextHolder.getResponse();
         response.setContentType("application/json;charset=UTF-8");
         response.setStatus(noTokenResponseStatusCode);

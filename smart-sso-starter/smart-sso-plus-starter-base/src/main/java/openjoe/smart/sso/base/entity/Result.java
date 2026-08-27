@@ -12,12 +12,30 @@ public class Result<T> {
     /**
      * 成功
      */
-    public static final String SUCCESS_CODE = "000000";
+    public static final int SUCCESS_CODE = 200;
 
     /**
      * 系统错误
      */
-    public static final String ERROR_CODE = "000001";
+    public static final int ERROR_CODE = 500;
+
+    /**
+     * code有误或已过期
+     */
+    public static final int AUTHORIZATION_CODE_EXPIRED = 1004;
+    /**
+     * 授权码方式错误
+     */
+    public static final int UNSUPPORTED_GRANT_TYPE = 1005;
+    /**
+     * refreshToken有误或已过期
+     */
+    public static final int REFRESH_TOKEN_INVALID = 1006;
+
+    /**
+     * 服务端TGT已过期
+     */
+    public static final int TGT_SESSION_EXPIRED = 1007;
 
     /**
      * 结果体
@@ -27,7 +45,7 @@ public class Result<T> {
     /**
      * 状态码
      */
-    private String code;
+    private int code;
 
     /**
      * 信息
@@ -37,12 +55,12 @@ public class Result<T> {
     public Result() {
     }
 
-    public Result(String code, String message) {
+    public Result(int code, String message) {
         this.code = code;
         this.message = message;
     }
 
-    public Result(String code, String message, T data) {
+    public Result(int code, String message, T data) {
         this(code, message);
         this.data = data;
     }
@@ -65,6 +83,10 @@ public class Result<T> {
         return new Result<>(ERROR_CODE, message);
     }
 
+    public static <T> Result<T> error(int code, String message) {
+        return new Result<>(code, message);
+    }
+
     public T getData() {
         return data;
     }
@@ -74,11 +96,11 @@ public class Result<T> {
         return this;
     }
 
-    public String getCode() {
+    public int getCode() {
         return code;
     }
 
-    public Result<T> setCode(String code) {
+    public Result<T> setCode(int code) {
         this.code = code;
         return this;
     }
@@ -94,7 +116,7 @@ public class Result<T> {
 
     @Transient
     public boolean isSuccess() {
-        return SUCCESS_CODE.equals(code);
+        return SUCCESS_CODE == code;
     }
 
     @Override

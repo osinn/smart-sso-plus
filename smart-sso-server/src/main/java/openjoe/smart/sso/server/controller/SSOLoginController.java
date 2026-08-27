@@ -17,9 +17,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.util.UriComponentsBuilder;
 
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
+import java.util.List;
 
 /**
  * 单点登录管理
@@ -143,6 +145,18 @@ public class SSOLoginController {
     private String generateCodeAndRedirect(String tgt, String clientId, String redirectUri) throws UnsupportedEncodingException {
         // 创建授权码
         String code = codeManager.create(tgt, clientId);
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(redirectUri);
+
+        // 获取所有 code 参数
+        List<String> codeValues = builder.build().getQueryParams().get("code");
+
+        if (codeValues != null && codeValues.size() > 1) {
+            // 替换参数：先移除所有，再添加最后一个
+            builder.replaceQueryParam("code", codeValues.get(codeValues.size() - 1));
+        }
+
+        redirectUri = builder.build().toString();
+
         return "redirect:" + authRedirectUri(redirectUri, code);
     }
 

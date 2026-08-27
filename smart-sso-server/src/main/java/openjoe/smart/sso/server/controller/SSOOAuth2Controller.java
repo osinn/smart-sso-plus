@@ -53,7 +53,7 @@ public class SSOOAuth2Controller {
 
         // 校验授权码方式
         if (!GrantTypeEnum.AUTHORIZATION_CODE.getValue().equals(grantType)) {
-            return Result.error("仅支持授权码方式");
+            return Result.error(Result.UNSUPPORTED_GRANT_TYPE, "仅支持授权码方式");
         }
 
         // 校验应用
@@ -65,14 +65,14 @@ public class SSOOAuth2Controller {
         // 校验授权码
         CodeContent codeContent = codeManager.get(code);
         if (codeContent == null || !codeContent.getClientId().equals(clientId)) {
-            return Result.error("code有误或已过期");
+            return Result.error(Result.AUTHORIZATION_CODE_EXPIRED, "code有误或已过期");
         }
         codeManager.remove(code);
 
         // 校验凭证
         TicketGrantingTicketContent tgtContent = tgtManager.get(codeContent.getTgt());
         if (tgtContent == null) {
-            return Result.error("服务端TGT已过期");
+            return Result.error(Result.TGT_SESSION_EXPIRED, "服务端TGT已过期");
         }
 
         Result<TokenUser> userResult = userManager.getTokenUser(tgtContent.getUserId());
@@ -109,7 +109,7 @@ public class SSOOAuth2Controller {
 
         TokenContent atContent = tokenManager.get(refreshToken);
         if (atContent == null) {
-            return Result.error("refreshToken有误或已过期");
+            return Result.error(Result.REFRESH_TOKEN_INVALID, "refreshToken有误或已过期");
         }
 
         Result<TokenUser> userResult = userManager.getTokenUser(atContent.getUserId());

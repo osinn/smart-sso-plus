@@ -95,7 +95,7 @@ public class SSOUtils {
         CookieUtils.addCookie(getTokenName(), accessToken, "/", ClientContextHolder.getRequest(), ClientContextHolder.getResponse());
     }
 
-    private static String getTokenName() {
+    public static String getTokenName() {
         return properties.getTokenNamePrefix() + properties.getClientId();
     }
 
