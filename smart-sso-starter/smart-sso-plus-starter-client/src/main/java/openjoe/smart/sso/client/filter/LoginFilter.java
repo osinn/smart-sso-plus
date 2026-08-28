@@ -1,5 +1,6 @@
 package openjoe.smart.sso.client.filter;
 
+import jakarta.servlet.http.HttpServletRequest;
 import openjoe.smart.sso.base.constant.BaseConstant;
 import openjoe.smart.sso.base.entity.Result;
 import openjoe.smart.sso.base.entity.Token;
@@ -9,9 +10,10 @@ import openjoe.smart.sso.client.constant.ClientConstant;
 import openjoe.smart.sso.client.token.TokenWrapper;
 import openjoe.smart.sso.client.util.ClientContextHolder;
 import openjoe.smart.sso.client.util.SSOUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.Order;
 
-import jakarta.servlet.http.HttpServletRequest;
 import java.io.IOException;
 
 /**
@@ -21,6 +23,8 @@ import java.io.IOException;
  */
 @Order(20)
 public class LoginFilter extends AbstractClientFilter {
+
+    private final Logger logger = LoggerFactory.getLogger(LoginFilter.class);
 
     private ClientProperties properties;
 
@@ -41,6 +45,7 @@ public class LoginFilter extends AbstractClientFilter {
             if (!tokenWrapper.checkRefreshExpired()) {
                 // 前后端分离场景，通知客户端使用refresh接口刷新token
                 if (properties.getH5Enabled()) {
+                    logger.error("[{}]token已失效", SSOUtils.getTokenName());
                     responseJson(properties.getNoTokenResponseStatusCode(), ClientConstant.NO_TOKEN, "token已失效");
                     return false;
                 }
@@ -89,7 +94,8 @@ public class LoginFilter extends AbstractClientFilter {
      */
     private void redirectLogin() throws IOException {
         if (isAjaxRequest()) {
-            responseJson(ClientConstant.NO_LOGIN, "未登录或已超时");
+            logger.error("[{}]未登录或已超时", SSOUtils.getTokenName());
+            responseJson(properties.getNoTokenResponseStatusCode(), ClientConstant.NO_LOGIN, "未登录或已超时");
         } else {
             String loginUrl = SSOUtils.buildLoginUrl(getCurrentUrl());
             ClientContextHolder.getResponse().sendRedirect(loginUrl);
