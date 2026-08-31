@@ -7,7 +7,9 @@ spring:
       host: 127.0.0.1
       port: 6379
 #      password: 123456
-
+  web:
+    resources:
+      static-locations: [classpath:/dist/]
 smart:
   sso:
     #服务端地址
@@ -19,3 +21,4 @@ smart:
     exclude-urls: /auth/*
     #前后端分离开关
     h5-enabled: true
+    token-name-prefix: authorization-

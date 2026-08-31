@@ -74,4 +74,21 @@ public class OAuth2Utils {
         }
         return result;
     }
+
+    public static Result<Token> getHttpTokenOfOAuth2Grant(String serverUrl, Map<String, String> paramMap) {
+        Map<String, String> headerMap = new HashMap<>();
+        headerMap.put("X-Requested-With", "XMLHttpRequest");
+        String jsonStr = HttpUtils.post(serverUrl + BaseConstant.APP_LOGIN_PATH, paramMap, paramMap);
+        if (jsonStr == null || jsonStr.isEmpty()) {
+            logger.error("get http token return null. url:{}", serverUrl);
+            return Result.error("获取token失败");
+        }
+        Result<Token> result = JsonUtils.parseObject(jsonStr, new TypeReference<Result<Token>>() {
+        });
+        if (result == null) {
+            logger.error("parse accessToken return null. jsonStr:{}", jsonStr);
+            return Result.error("解析token失败");
+        }
+        return result;
+    }
 }

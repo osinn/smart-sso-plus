@@ -5,6 +5,7 @@ import openjoe.smart.sso.base.entity.ExpirationWrapper;
 import openjoe.smart.sso.base.entity.Result;
 import openjoe.smart.sso.base.entity.Token;
 import openjoe.smart.sso.base.entity.TokenPermission;
+import openjoe.smart.sso.base.enums.GrantTypeEnum;
 import openjoe.smart.sso.base.util.CookieUtils;
 import openjoe.smart.sso.client.ClientProperties;
 import openjoe.smart.sso.client.service.ISsoSecurityService;
@@ -19,6 +20,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.util.Collections;
+import java.util.Map;
 
 /**
  * SSO工具
@@ -99,6 +101,29 @@ public class SSOUtils {
         return properties.getTokenNamePrefix() + properties.getClientId();
     }
 
+    /**
+     * 发送http请求获取accessToken
+     *
+     * @param paramMap
+     */
+    public static Result<Token> getHttpTokenOfOAuth2Grant(Map<String, String> paramMap) {
+        paramMap.put(BaseConstant.GRANT_TYPE, GrantTypeEnum.AUTHORIZATION_CODE.getValue());
+        paramMap.put(BaseConstant.CLIENT_ID, properties.getClientId());
+        paramMap.put(BaseConstant.CLIENT_SECRET, properties.getClientSecret());
+
+        Result<Token> result = OAuth2Utils.getHttpTokenOfOAuth2Grant(properties.getServerUrl(), paramMap);
+        if (result.isSuccess()) {
+            Token token = result.getData();
+            // 将token存储到本地
+            tokenStorage.create(token);
+            // 用accessToken请求用户权限信息，存储到本地
+            TokenPermission tokenPermission = getHttpTokenPermission(token.getAccessToken());
+            tokenPermissionStorage.create(token, tokenPermission);
+        } else {
+            logger.error("getHttpAccessToken has error, message:{}", result.getMessage());
+        }
+        return result;
+    }
     /**
      * 发送http请求获取accessToken
      *

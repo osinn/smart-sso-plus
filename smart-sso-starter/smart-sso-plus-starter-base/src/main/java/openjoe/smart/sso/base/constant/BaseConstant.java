@@ -12,6 +12,8 @@ public class BaseConstant {
      */
     public static final String LOGIN_PATH = "/sso/login";
 
+    public static final String APP_LOGIN_PATH = "/sso/app/login";
+
     /**
      * 服务端退出路径
      */
